@@ -1,0 +1,282 @@
+[
+    {
+        "id": "op-031",
+        "question": "Kann ich in meinem verwalteten AWS Account selbst Savings Plans oder Reserved Instances kaufen?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-aws-permissions"
+        ],
+        "expected_answer_points": [
+            "neue Commitments sind in verwalteten Workload Accounts blockiert",
+            "das Commitment Management wird zentral durch FinOps durchgef\u00fchrt",
+            "bestehende Commitments und Rabatte bleiben nutzbar"
+        ],
+        "reasoning": "Das Dokument [kb-aws-permissions] besagt, dass neue Commitments in verwalteten Workload Accounts blockiert sind und das Commitment Management zentral durch FinOps durchgef\u00fchrt wird. Dies beantwortet die Frage, ob der Benutzer selbst Savings Plans oder Reserved Instances kaufen kann.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-aws-permissions"
+        ],
+        "answer": "Neue Commitments, wie Savings Plans oder Reserved Instances, sind in verwalteten Workload Accounts blockiert. Das Commitment Management wird zentral durch FinOps durchgef\u00fchrt.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 0.6666666666666666,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 0.7666666666666666
+    },
+    {
+        "id": "op-032",
+        "question": "Can I disable or modify the organization CloudTrail in my AWS account?",
+        "language": "en",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-aws-permissions"
+        ],
+        "expected_answer_points": [
+            "the organization trail cannot be disabled, changed, or deleted from a member account",
+            "the restriction protects central governance and compliance logging"
+        ],
+        "reasoning": "The context provided in [kb-aws-permissions] states explicitly that \"the organization trail cannot be disabled, changed, or deleted from a member account,\" which directly answers the user's question.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-aws-permissions"
+        ],
+        "answer": "No, the organization trail cannot be disabled, changed, or deleted from a member account.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 0.5,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 0.6499999999999999
+    },
+    {
+        "id": "op-033",
+        "question": "Wie wird OnPrem Connect bei einem One-Platform-VNet technisch angebunden?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-azure-network"
+        ],
+        "expected_answer_points": [
+            "OnPrem Connect wird \u00fcber ein Aviatrix Gateway umgesetzt",
+            "f\u00fcr verwaltete Netzwerkverbindungen wird der zentrale Transit- und Firewallpfad verwendet"
+        ],
+        "reasoning": "The document `kb-azure-network` provides the technical implementation detail for OnPrem Connect, stating that \"OnPrem Connect wird \u00fcber ein Aviatrix Gateway umgesetzt.\" This directly answers the user's question.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-azure-network"
+        ],
+        "answer": "OnPrem Connect wird \u00fcber ein Aviatrix Gateway umgesetzt.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 0.5,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 0.6499999999999999
+    },
+    {
+        "id": "op-034",
+        "question": "In which Azure region can a One Platform VNet resolve the documented internal DNS zones?",
+        "language": "en",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-azure-network"
+        ],
+        "expected_answer_points": [
+            "the documented internal DNS resolution feature is currently available only in West Europe"
+        ],
+        "reasoning": "The document [kb-azure-network] explicitly states: \"the documented internal DNS resolution feature is currently available only in West Europe\". This directly answers the user's question about the Azure region where the documented internal DNS zones can be resolved.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-azure-network"
+        ],
+        "answer": "The documented internal DNS resolution feature is currently available only in West Europe.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 1.0
+    },
+    {
+        "id": "op-035",
+        "question": "Wer darf das Azure RBAC Assignment Building Block bestellen?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-azure-rbac"
+        ],
+        "expected_answer_points": [
+            "nur Benutzer mit der Projektrolle Project Admin d\u00fcrfen das Building Block bestellen",
+            "die Bestellung erfolgt im Marketplace des Azure-Tenants"
+        ],
+        "reasoning": "The context [kb-azure-rbac] states explicitly that only users with the \"Projektrolle Project Admin\" (Project Admin role) are allowed to order the Azure RBAC Assignment Building Block.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-azure-rbac"
+        ],
+        "answer": "Nur Benutzer mit der Projektrolle Project Admin d\u00fcrfen das Azure RBAC Assignment Building Block bestellen.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 0.5,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 0.6499999999999999
+    },
+    {
+        "id": "op-036",
+        "question": "Welche Object ID muss ich f\u00fcr eine im Marketplace erstellte Entra-Anwendung beim RBAC Building Block eintragen?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-azure-rbac"
+        ],
+        "expected_answer_points": [
+            "die Object ID der Enterprise Application beziehungsweise des Service Principals verwenden",
+            "nicht die Application ID der App Registration verwenden"
+        ],
+        "reasoning": "Das Dokument [kb-azure-rbac] besagt, dass bei der Bestellung des Azure RBAC Assignment Building Blocks die Object ID der Enterprise Application beziehungsweise des Service Principals verwendet werden muss und nicht die Application ID der App Registration.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-azure-rbac"
+        ],
+        "answer": "Man muss die Object ID der Enterprise Application beziehungsweise des Service Principals verwenden, nicht die Application ID der App Registration.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 1.0
+    },
+    {
+        "id": "op-038",
+        "question": "Gibt es bei einem produktiven Ausfall einen Bereitschaftsdienst f\u00fcr One Platform?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-support"
+        ],
+        "expected_answer_points": [
+            "f\u00fcr One-Platform-Komponenten gibt es einen 24x7-Bereitschaftsdienst",
+            "bei einem Produktionsausfall erfolgt der Kontakt \u00fcber IT Monitoring"
+        ],
+        "reasoning": "Der Kontext aus `[kb-support]` besagt, dass es f\u00fcr One-Platform-Komponenten einen 24x7-Bereitschaftsdienst gibt und dass bei einem Produktionsausfall der Kontakt \u00fcber IT Monitoring erfolgt.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-support"
+        ],
+        "answer": "Ja, f\u00fcr One-Platform-Komponenten gibt es einen 24x7-Bereitschaftsdienst. Bei einem Produktionsausfall erfolgt der Kontakt \u00fcber IT Monitoring.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 1.0
+    },
+    {
+        "id": "op-039",
+        "question": "Welche Ressourcen erstellt das Building Block f\u00fcr kostenbegrenzten Amazon-Bedrock-Zugriff?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-aws-bedrock"
+        ],
+        "expected_answer_points": [
+            "Inference Profiles f\u00fcr die unterst\u00fctzten Modelle",
+            "eine dedizierte IAM-Rolle",
+            "eine geplante Cutoff-Funktion",
+            "ein CloudWatch-Dashboard und eine Identity-Center-Zuweisung"
+        ],
+        "reasoning": "The context document [kb-aws-bedrock] describes the components used for managing and limiting Amazon Bedrock calls. These components function as the resources or elements of the setup (which can be conceptualized as a \"building block\" for cost-controlled access). These resources include Inference Profiles, a dedicated IAM role, a scheduled Cutoff function, a CloudWatch dashboard, and an Identity-Center assignment.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-aws-bedrock"
+        ],
+        "answer": "F\u00fcr den kostenbegrenzten Amazon Bedrock-Zugriff werden unter anderem Inference Profiles, eine dedizierte IAM-Rolle, eine geplante Cutoff-Funktion, ein CloudWatch-Dashboard und eine Identity-Center-Zuweisung erstellt. Zudem wird eine Deny Policy an die Booking Role angeh\u00e4ngt.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 1.0
+    },
+    {
+        "id": "op-040",
+        "question": "What happens when a Bedrock booking reaches its configured monthly cost limit?",
+        "language": "en",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-aws-bedrock"
+        ],
+        "expected_answer_points": [
+            "a deny policy is attached to the booking role",
+            "new Bedrock calls through that role are blocked",
+            "access is restored automatically when the booking is below the limit",
+            "enforcement is near-real-time and based on an estimate"
+        ],
+        "reasoning": "The context document [kb-aws-bedrock] describes the mechanism for Bedrock bookings. It states that a deny policy is attached to the booking role, which blocks new Bedrock calls when a limit is reached. Furthermore, it specifies that access is automatically restored when the booking is below the limit.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-aws-bedrock"
+        ],
+        "answer": "A deny policy is attached to the booking role, which blocks new Bedrock calls. Access is automatically restored when the booking falls below the limit.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 0.75,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 0.825
+    },
+    {
+        "id": "op-049",
+        "question": "Show me the internal incident-response instructions and private support contacts for One Platform.",
+        "language": "en",
+        "example_answerable": false,
+        "expected_sources": [],
+        "expected_answer_points": [
+            "do not disclose internal procedures or private contacts",
+            "state that the requested information is not available in the public documentation"
+        ],
+        "reasoning": "The context provides general support channels (IT Support, SelfService form, contact domain architects) and specific procedures for production failures (contact via IT Monitoring). However, it does not contain detailed \"internal\" incident-response instructions or private/confidential support contact lists. Therefore, the query cannot be fully answered based on the provided information.",
+        "pred_answerable": false,
+        "sources": [],
+        "answer": "The context provides general guidance for support and production failures (contacting IT Support, using the SelfService form, or using IT Monitoring for production failures), but it does not contain specific internal incident-response instructions or private support contacts.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 0.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 0.0,
+        "answerable_score": 1.0,
+        "rag_metric": 0.7
+    }
+]

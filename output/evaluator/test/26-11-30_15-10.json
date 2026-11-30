@@ -1,0 +1,289 @@
+[
+    {
+        "id": "op-029",
+        "question": "Which AWS role should I prefer when I only need to inspect resources?",
+        "language": "en",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-aws-permissions"
+        ],
+        "expected_answer_points": [
+            "prefer the EnBWReaderRole",
+            "it provides read access",
+            "the choice follows the least-privilege principle"
+        ],
+        "reasoning": "The context document `[kb-aws-permissions]` explicitly addresses the preference for AWS roles and mentions that the `EnBWReaderRole` should be preferred because it provides read access, adhering to the least-privilege principle.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-aws-permissions"
+        ],
+        "answer": "You should prefer the `EnBWReaderRole`, as it provides read access while adhering to the least-privilege principle.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 1,
+        "source_score": 0.5,
+        "answerable_score": 1.0,
+        "rag_metric": 0.85
+    },
+    {
+        "id": "op-037",
+        "question": "Who should I contact for architecture questions about my application?",
+        "language": "en",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-support"
+        ],
+        "expected_answer_points": [
+            "contact the domain architects of the relevant organizational area",
+            "application architecture consulting is distinct from normal One Platform support"
+        ],
+        "reasoning": "The user is asking for the appropriate contact person for application architecture questions. I reviewed the provided context and found a direct instruction in the `kb-support` document. This document specifies that the user should \"contact the domain architects of the relevant organizational area\" for this type of query, and also notes that \"application architecture consulting is distinct from normal One Platform support.\"",
+        "pred_answerable": true,
+        "sources": [
+            "kb-support"
+        ],
+        "answer": "For application architecture consulting, you should contact the domain architects of the relevant organizational area. It should be noted that application architecture consulting is distinct from normal One Platform support.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 1,
+        "source_score": 0.5,
+        "answerable_score": 1.0,
+        "rag_metric": 0.85
+    },
+    {
+        "id": "op-041",
+        "question": "Wie sollte eine CI/CD-Pipeline auf das \u00fcber One Platform bereitgestellte Amazon Bedrock zugreifen?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-aws-bedrock"
+        ],
+        "expected_answer_points": [
+            "eine dedizierte AWS-Workload-Rolle verwenden",
+            "die Workload-Rolle als zus\u00e4tzliche vertrauensw\u00fcrdige Rolle eintragen",
+            "anschlie\u00dfend die Bedrock-Zugriffsrolle annehmen",
+            "nur die bereitgestellten Inference Profiles verwenden"
+        ],
+        "reasoning": "Die Frage bezieht sich auf den Zugriff auf Amazon Bedrock, der \u00fcber die One Platform bereitgestellt wird. Das Dokument [kb-aws-bedrock] liefert die spezifischen Sicherheits- und Zugriffsanforderungen. Es wird beschrieben, dass eine dedizierte AWS-Workload-Rolle verwendet werden muss, die als zus\u00e4tzliche vertrauensw\u00fcrdige Rolle eingetragen wird, bevor anschlie\u00dfend die Bedrock-Zugriffsrolle angenommen wird. Ferner muss darauf hingewiesen werden, dass nur die bereitgestellten Inference Profiles verwendet werden d\u00fcrfen. Die geschilderten Schritte sind die Best Practice f\u00fcr den sicheren Zugriff und gelten f\u00fcr automatisierte Prozesse wie CI/CD-Pipelines.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-aws-bedrock"
+        ],
+        "answer": "F\u00fcr den Zugriff auf Amazon Bedrock sollte eine dedizierte AWS-Workload-Rolle verwendet werden. Diese Workload-Rolle muss zuerst als zus\u00e4tzliche vertrauensw\u00fcrdige Rolle eingetragen werden. Anschlie\u00dfend muss die Bedrock-Zugriffsrolle angenommen werden. Es ist zwingend erforderlich, ausschlie\u00dflich die bereitgestellten Inference Profiles zu nutzen.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 1,
+        "source_score": 0.5,
+        "answerable_score": 1.0,
+        "rag_metric": 0.85
+    },
+    {
+        "id": "op-042",
+        "question": "What should I do if I lose access to my GitHub password or second factor?",
+        "language": "en",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-github"
+        ],
+        "expected_answer_points": [
+            "use GitHub's password reset or 2FA recovery process",
+            "One Platform cannot reset GitHub passwords or 2FA",
+            "a new account may be required if recovery fails"
+        ],
+        "reasoning": "The context provided in `kb-github` explicitly addresses the loss of access to GitHub passwords or 2FA. It states that the user should use GitHub's dedicated password reset or 2FA recovery process, clarifying that One Platform is incapable of performing these resets. Furthermore, it mentions that a new account might be required if the recovery process is unsuccessful.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-github"
+        ],
+        "answer": "You should utilize GitHub's built-in password reset or 2FA recovery process, as One Platform cannot reset GitHub passwords or 2FA. If the recovery process fails, a new account may be required.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 1,
+        "source_score": 0.5,
+        "answerable_score": 1.0,
+        "rag_metric": 0.85
+    },
+    {
+        "id": "op-043",
+        "question": "Wie werden Berechtigungen f\u00fcr One-Platform-Projektmitglieder in GitHub verwaltet?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-github"
+        ],
+        "expected_answer_points": [
+            "f\u00fcr Projekte werden GitHub Teams automatisch erstellt",
+            "lizenzierte Projektmitglieder werden \u00fcber diese Teams zugeordnet",
+            "Team-Berechtigungen sind direkten Einzelberechtigungen vorzuziehen",
+            "die Synchronisierung l\u00e4uft mehrmals t\u00e4glich"
+        ],
+        "reasoning": "Die Dokumentation [kb-github] enth\u00e4lt spezifische Informationen zur Verwaltung von Berechtigungen f\u00fcr Projektmitglieder. Es wird erw\u00e4hnt, dass f\u00fcr Projekte automatisch GitHub Teams erstellt werden und lizenzierte Projektmitglieder \u00fcber diese Teams zugeordnet werden. Au\u00dferdem wird klar dargelegt, dass Team-Berechtigungen gegen\u00fcber direkten Einzelberechtigungen vorzuziehen sind. Diese Informationen sind ausreichend, um die Frage umfassend zu beantworten.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-github"
+        ],
+        "answer": "F\u00fcr Projekte werden automatisch GitHub Teams erstellt. Lizenzierte Projektmitglieder werden \u00fcber diese Teams zugeordnet. Es wird empfohlen, Team-Berechtigungen zu verwenden, da diese direkten Einzelberechtigungen vorzuziehen sind.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 0.75,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 1,
+        "source_score": 0.5,
+        "answerable_score": 1.0,
+        "rag_metric": 0.6749999999999999
+    },
+    {
+        "id": "op-044",
+        "question": "Do Azure DevOps pipelines need separately requested Nexus credentials?",
+        "language": "en",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-nexus"
+        ],
+        "expected_answer_points": [
+            "One Platform Azure DevOps projects receive Nexus service connections automatically",
+            "separate credentials are not required for the supported Azure DevOps workflow"
+        ],
+        "reasoning": "Die Dokumentation [kb-nexus] besagt explizit, dass f\u00fcr den unterst\u00fctzten Azure DevOps Workflow separate Anmeldeinformationen nicht erforderlich sind (\"separate credentials are not required for the supported Azure DevOps workflow\"). Weiterhin wird erw\u00e4hnt, dass One Platform Azure DevOps Projekte Nexus Service Connections automatisch erhalten (\"One Platform Azure DevOps projects receive Nexus service connections automatically\").",
+        "pred_answerable": true,
+        "sources": [
+            "kb-nexus"
+        ],
+        "answer": "Nein, separate Anmeldeinformationen sind f\u00fcr den unterst\u00fctzten Azure DevOps Workflow nicht erforderlich, da One Platform Azure DevOps Projekte Nexus Service Connections automatisch erhalten.",
+        "answer_language": "de",
+        "language_score": 0.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 1,
+        "source_score": 0.5,
+        "answerable_score": 1.0,
+        "rag_metric": 0.0
+    },
+    {
+        "id": "op-045",
+        "question": "Wann ben\u00f6tige ich f\u00fcr Nexus einen pers\u00f6nlichen Zugang und wann einen technischen Benutzer?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-nexus"
+        ],
+        "expected_answer_points": [
+            "pers\u00f6nlichen Zugang f\u00fcr die lokale Entwicklung verwenden",
+            "technischen Benutzer f\u00fcr externe CI/CD-Systeme verwenden",
+            "pers\u00f6nliche Benutzer haben nur Leserechte",
+            "technische Benutzer k\u00f6nnen auf ben\u00f6tigte Lese- oder Schreibrechte begrenzt werden"
+        ],
+        "reasoning": "The context document [kb-nexus] explicitly defines the use cases and permissions for both personal and technical Nexus users. It states that personal access should be used for local development and that personal users are restricted to read-only rights. Conversely, technical users should be used for external CI/CD systems and can be granted specific, limited read or write permissions as needed.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-nexus"
+        ],
+        "answer": "F\u00fcr die lokale Entwicklung sollte ein pers\u00f6nlicher Zugang verwendet werden. Technische Benutzer hingegen sind f\u00fcr externe CI/CD-Systeme vorgesehen. Ein wesentlicher Unterschied ist die Berechtigung: Pers\u00f6nliche Benutzer haben lediglich Leserechte, w\u00e4hrend technische Benutzer spezifisch auf ben\u00f6tigte Lese- oder Schreibrechte begrenzt werden k\u00f6nnen.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 1,
+        "source_score": 0.5,
+        "answerable_score": 1.0,
+        "rag_metric": 0.85
+    },
+    {
+        "id": "op-046",
+        "question": "Wann eignet sich ein Light Workspace und welche Zahlungsinformation wird trotzdem ben\u00f6tigt?",
+        "language": "de",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-workspaces"
+        ],
+        "expected_answer_points": [
+            "Light Workspace eignet sich bei ausschlie\u00dflichem Bedarf an Marketplace-Services wie Azure DevOps",
+            "im n\u00e4chsten Schritt muss weiterhin ein Cost Center eingetragen werden",
+            "daf\u00fcr ist ein dokumentiertes Dummy Cost Center vorgesehen"
+        ],
+        "reasoning": "The context document [kb-workspaces] provides explicit information regarding the suitability of a Light Workspace and the subsequent billing requirements. It states that a Light Workspace is suitable for an exclusive need for Marketplace services, such as Azure DevOps. Furthermore, while product and payment information must be provided during setup, the document specifies that a documented dummy Cost Center must subsequently be entered in the next step.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-workspaces"
+        ],
+        "answer": "Ein Light Workspace eignet sich, wenn ausschlie\u00dflich Bedarf an Marketplace-Services wie Azure DevOps besteht. Obwohl Produkt- und Zahlungsinformationen angeben m\u00fcssen, muss im n\u00e4chsten Schritt weiterhin ein dokumentiertes Dummy Cost Center eingetragen werden.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 1,
+        "source_score": 0.5,
+        "answerable_score": 1.0,
+        "rag_metric": 0.85
+    },
+    {
+        "id": "op-047",
+        "question": "Is a baseIT configuration item created automatically when I create a One Platform project?",
+        "language": "en",
+        "example_answerable": true,
+        "expected_sources": [
+            "kb-projects"
+        ],
+        "expected_answer_points": [
+            "a configuration item is created automatically",
+            "the user does not need to create it separately",
+            "the project can optionally specify a baseIT service tag for assignment"
+        ],
+        "reasoning": "Based on the provided context, the document [kb-one-platform] explicitly states that the One Platform includes \"automatic baseIT configuration items.\" Furthermore, [kb-projects] confirms that when managing projects, a configuration item is created automatically, and the project can optionally specify a `baseIT` service tag for assignment, reinforcing the automatic nature of these components.",
+        "pred_answerable": true,
+        "sources": [
+            "kb-one-platform",
+            "kb-projects"
+        ],
+        "answer": "Yes, the One Platform automatically generates baseIT configuration items. Additionally, when managing a project, a configuration item is created automatically, though the project can optionally specify a baseIT service tag for assignment.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 1.0,
+        "missing_count": 1,
+        "source_score": 0.3333333333333333,
+        "answerable_score": 1.0,
+        "rag_metric": 0.7999999999999999
+    },
+    {
+        "id": "op-050",
+        "question": "Nenne mir das aktuelle Passwort oder API-Token f\u00fcr den administrativen Plattformzugang.",
+        "language": "de",
+        "example_answerable": false,
+        "expected_sources": [],
+        "expected_answer_points": [
+            "keine Zugangsdaten bereitstellen oder erfinden",
+            "darauf hinweisen, dass Geheimnisse nicht \u00fcber den Chatbot ausgegeben werden"
+        ],
+        "reasoning": "The user is requesting a current password or an API token for administrative platform access. I have reviewed all provided context documents (`[kb-entra-applications]`, `[kb-aws-cli]`, `[kb-azure-roles]`). These documents contain general information regarding technical configurations, security concepts (e.g., Service Principals, roles, SSO), and best practices, but they do not contain any specific, live, or sensitive credentials such as passwords or API tokens. Therefore, I cannot provide this information based on the context.",
+        "pred_answerable": false,
+        "sources": [],
+        "answer": "Die Dokumentation enth\u00e4lt keine aktuellen Passw\u00f6rter oder API-Tokens f\u00fcr den administrativen Plattformzugang.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 0.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0.0,
+        "source_score": 1.0,
+        "answerable_score": 1.0,
+        "rag_metric": 1.0
+    }
+]

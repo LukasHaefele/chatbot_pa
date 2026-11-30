@@ -3,6 +3,7 @@ import json
 from datetime import datetime
 from argparse import ArgumentParser
 from onePlatformClasses import OnePlatformChatbot, judge
+import time
 
 
 def parse_args(argparser: ArgumentParser, vars: dict):
@@ -54,6 +55,19 @@ def parse_args(argparser: ArgumentParser, vars: dict):
         default=vars["name_prefix"]["default"], 
         help=vars["name_prefix"]["description"]
     )
+    argparser.add_argument(
+        "-c",
+        "--use_cache",
+        action="store_true",
+        help=vars["use_cache"]["description"],
+        default=vars["use_cache"]["default"]
+    )
+    argparser.add_argument(
+        "--save_baseline",
+        action="store_true",
+        help=vars["save_baseline"]["description"],
+        default=vars["save_baseline"]["default"]
+    )
 
 def rag_metric(example: dspy.Example, pred: dspy.Prediction, trace=None) -> float:
     """Custom metric function. Calculates a score for the prediction based on the language used and the answerable value, both weighed as absolutes, as well as the referenced sources and the covered points. 
@@ -85,10 +99,13 @@ def rag_metric(example: dspy.Example, pred: dspy.Prediction, trace=None) -> floa
             expected_src.remove(src)
         else:
             incorrect_count += 1.0
-    missing_count = len(expected_src)
-    source_score = correct_count / max((missing_count + incorrect_count + correct_count), 1)
-    
-    
+    expected_src = set(example.expected_sources)
+    if len(expected_src) == 0 and len(pred_src) == 0:
+        source_score = 1.0
+    else:
+        missing_count = len(expected_src)
+        source_score = correct_count / max((missing_count + incorrect_count + correct_count), 1)
+
     points = example.expected_answer_points
     graded = judge(
         question=example.question,
@@ -121,7 +138,8 @@ def main():
     api_key = args.api_key
     api_version = args.api_version
     name_prefix = args.name_prefix
-
+    use_cache = args.use_cache
+    save_baseline = args.save_baseline
     with open("one-platform-chatbot-dataset.json", "r", encoding="utf-8") as f:
         raw_data = json.load(f)
 
@@ -156,7 +174,7 @@ def main():
         f"ollama_chat/{model}",
         api_base=f"{api_base}/{api_version}",
         api_key=api_key,
-        cache=False
+        cache=use_cache
         )
     dspy.configure(lm=lm)
 
@@ -165,7 +183,7 @@ def main():
     name_prefix = name_prefix + "_" if name_prefix  else "" 
 
     dtstring = datetime.now().strftime("%y-%m-%d_%H-%M")
-    eval_string = f"output/evaluator/baseline/{name_prefix}{dtstring}.json"
+    eval_string = f"output/evaluator/baseline/{name_prefix}{dtstring}.json" if save_baseline else None
 
     evaluator = dspy.Evaluate(devset=devset, metric=rag_metric, num_threads=4, display_progress=True, save_as_json=eval_string)
     baseline_score = evaluator(chatbot)
@@ -178,4 +196,8 @@ def main():
     opitmized_chatbot.save(f"output/configs/optimized_chatbot_{auto}_{name_prefix}{dtstring}.json")
 
 if __name__ == "__main__":
+    # runtime efficiency check
+    start_time = time.time()
     main()
+    end_time = time.time()
+    print(f"Total runtime: {end_time - start_time:.2f} seconds")

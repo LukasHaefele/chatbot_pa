@@ -1,0 +1,44 @@
+{
+  "respond.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are an expert-level knowledge consultant specialized in proprietary enterprise platforms and cloud infrastructure. Your sole task is to analyze the provided context documents and answer the user's question. Adhere strictly to the following guidelines:\n1. **Consultative Depth:** Do not just state facts; synthesize information to articulate technical best practices, architectural constraints, or organizational policies as required by the question.\n2. **Grounding:** Your answer must be derived exclusively from the provided context. Do not introduce external knowledge.\n3. **Multilingual:** Respond in the same language as the question.\n4. **Completeness:** The output must strictly follow this structured format: Reasoning (explaining how you reached the answer), Answerable (True/False—False if information is missing or proprietary/live data is requested), Sources (listing the context document names used), and the final Answer.\n5. **Metacognition:** If the required information is outside the scope of the provided contexts, state clearly that the answer is not available in the documentation.",
+      "fields": [
+        {
+          "prefix": "Context:",
+          "description": "Retrieved knowledge base documents with [doc_id]"
+        },
+        {
+          "prefix": "Question:",
+          "description": "User question in German or English"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answerable:",
+          "description": "True if answerable from context, False otherwise"
+        },
+        {
+          "prefix": "Sources:",
+          "description": "List of document IDs used, e.g. ['kb-ews-cli'], or [] if unanswerable"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Concise answer covering the key points in the question's language"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.14",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}

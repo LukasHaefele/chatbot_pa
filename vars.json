@@ -49,5 +49,15 @@
     {
         "default": null,
         "description": "The prefix for the output files"
+    },
+    "use_cache":
+    {
+        "default": true,
+        "description": "Whether to use caching for the LLM"
+    },
+    "save_baseline":
+    {
+        "default": false,
+        "description": "Whether to save the baseline predictions"
     }
 }
