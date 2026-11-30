@@ -1,0 +1,109 @@
+{
+  "respond.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "context": [
+          "[kb-azure-network] Azure-Netzwerke:\n- IPv4 address space is limited\n- smaller subnets conserve available addresses\n- subnets can be selected individually for the VNet layout\n- One-Platform-VNets und selbst verwaltete VNets haben unterschiedliche Regeln\n- direktes Peering ist nur zwischen geeigneten Custom VNets in Self-Managed Landing Zones möglich\n- Custom VNets mit Peering können kein OnPrem Connect nutzen\n- direktes Peering ist in der Standard Landing Zone blockiert\n- für Netzwerkverbindungen OnPrem Connect auf beiden Seiten und den verwalteten Transitpfad verwenden\n- alternativ Private Endpoints oder authentifizierte Anwendungsdienste nutzen\n- OnPrem Connect wird über ein Aviatrix Gateway umgesetzt\n- für verwaltete Netzwerkverbindungen wird der zentrale Transit- und Firewallpfad verwendet\n- the documented internal DNS resolution feature is currently available only in West Europe",
+          "[kb-azure-roles] Azure-Rollen:\n- die Rollen basieren auf Azure Built-in Roles\n- zusätzliche Einschränkungen schützen zentrale Plattform- und Governance-Funktionen\n- administrative Zusatzrechte werden getrennt vergeben\n- it is required when creating a VNet\n- it permits joining the centrally managed DDoS Protection Plan",
+          "[kb-azure-rbac] Azure RBAC:\n- Azure RBAC Assignment Building Block im Ziel-Tenant bestellen\n- Azure RBAC Administrator als Assignment Type wählen\n- die Object ID des Service Principals angeben\n- die Rolle enthält Bedingungen gegen Rechteausweitung\n- nur Benutzer mit der Projektrolle Project Admin dürfen das Building Block bestellen\n- die Bestellung erfolgt im Marketplace des Azure-Tenants\n- die Object ID der Enterprise Application beziehungsweise des Service Principals verwenden\n- nicht die Application ID der App Registration verwenden"
+        ],
+        "question": "Why should I choose the smallest possible subnet size for an Azure VNet?",
+        "reasoning": "The context states that \"smaller subnets conserve available addresses.\" This directly answers the question of why one should choose the smallest possible subnet size.",
+        "answerable": true,
+        "sources": [
+          "kb-azure-network"
+        ],
+        "answer": "Smaller subnets conserve available IPv4 addresses.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 0.6666666666666666,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      },
+      {
+        "id": "op-025",
+        "question": "What is the EnBW DDoS Join Role used for?",
+        "language": "en",
+        "answerable": true,
+        "expected_sources": [
+          "kb-azure-roles"
+        ],
+        "expected_answer_points": [
+          "it is required when creating a VNet",
+          "it permits joining the centrally managed DDoS Protection Plan"
+        ]
+      },
+      {
+        "id": "op-027",
+        "question": "What should I consider before making an Entra ID application multitenant?",
+        "language": "en",
+        "answerable": true,
+        "expected_sources": [
+          "kb-entra-applications"
+        ],
+        "expected_answer_points": [
+          "multitenant should be enabled only when genuinely required",
+          "allowed tenants or service principals should be restricted",
+          "issuer and audience must be validated during sign-in"
+        ]
+      },
+      {
+        "id": "op-018",
+        "question": "Wie erhalte ich einen GitHub-Enterprise-Zugang und richte den passenden GitHub-Account ein?",
+        "language": "de",
+        "answerable": true,
+        "expected_sources": [
+          "kb-github"
+        ],
+        "expected_answer_points": [
+          "GitHub-Enterprise-Lizenz über Savvy bestellen",
+          "einen eigenen GitHub-Account verwenden",
+          "die primäre E-Mail-Adresse muss zur in One Platform verwendeten Adresse passen"
+        ]
+      }
+    ],
+    "signature": {
+      "instructions": "You are a helpful assistant specialized in answering technical questions about the \"One Platform\" environment, which integrates cloud services like AWS and Azure. You will be given a question and a set of relevant context documents. Your task is to answer the question accurately and comprehensively based *solely* on the provided context. Respond in the same language as the question. If the answer cannot be found within the context, or if the question requests information that is confidential or real-time data, respond with \"Answerable: False\" and briefly explain why. Include “Sources:” followed by the relevant context document(s) that support your answer. Do not hallucinate or use information outside of the provided documents. Maintain a professional and informative tone.",
+      "fields": [
+        {
+          "prefix": "Context:",
+          "description": "Retrieved knowledge base documents with [doc_id]"
+        },
+        {
+          "prefix": "Question:",
+          "description": "User question in German or English"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answerable:",
+          "description": "True if answerable from context, False otherwise"
+        },
+        {
+          "prefix": "Sources:",
+          "description": "List of document IDs used, e.g. ['kb-ews-cli'], or [] if unanswerable"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Concise answer covering the key points in the question's language"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.14",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}
