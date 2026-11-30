@@ -2,6 +2,26 @@ import dspy
 import json
 from datetime import datetime
 from typing import Literal
+from argparse import ArgumentParser
+
+argparser = ArgumentParser(description="One Platform Chatbot")
+argparser.add_argument("-m", "--model", type=str, default="ollama_chat/gemma3:12b", help="The model to use for the chatbot")
+argparser.add_argument("-e", "--embedder", type=str, default="ollama/nomic-embed-text", help="The embedder to use for the chatbot")
+argparser.add_argument("-a", "--auto", type=str, default="light", choices=["light", "medium", "heavy"], help="The optimization level for the chatbot")
+argparser.add_argument("--api_base", type=str, default="http://localhost:11434", help="The base URL for the API")
+argparser.add_argument("--api_key", type=str, default="ollama", help="The API key for authentication")
+argparser.add_argument("--api_version", type=str, default="v1", help="The API version to use")
+argparser.add_argument("--name_prefix", type=str, default="", help="The prefix for the output files")
+
+args = argparser.parse_args()
+
+auto = args.auto
+model = args.model
+embedder_model = args.embedder
+api_base = args.api_base
+api_key = args.api_key
+api_version = args.api_version
+name_prefix = args.name_prefix
 
 with open("one-platform-chatbot-dataset.json", "r", encoding="utf-8") as f:
     raw_data = json.load(f)
@@ -28,9 +48,9 @@ corpus = [
 ]
 
 embedder = dspy.Embedder(
-    "ollama/nomic-embed-text",
-    api_base="http://localhost:11434",
-    api_key="ollama"
+    embedder_model,
+    api_base=api_base,
+    api_key=api_key
     )
 search = dspy.retrievers.Embeddings(embedder=embedder, corpus=corpus, k=3)
 
@@ -117,9 +137,9 @@ def rag_metric(example: dspy.Example, pred: dspy.Prediction, trace=None) -> floa
     return (0.3 * source_score + 0.7 * point_score) * language_score * answerable_score
 
 lm = dspy.LM(
-    "ollama_chat/gemma3:12b",
-    api_base="http://localhost:11434/v1",
-    api_key="ollama",
+    model,
+    api_base=f"{api_base}/{api_version}",
+    api_key=api_key,
     cache=False
     )
 dspy.configure(lm=lm)
@@ -127,16 +147,14 @@ dspy.configure(lm=lm)
 chatbot = OnePlatformChatbot()
 
 dtstring = datetime.now().strftime("%y-%m-%d_%H-%M")
-eval_string = f"output/evaluator/dev/{dtstring}.json"
+eval_string = f"output/evaluator/dev/{name_prefix + '_' if name_prefix else ''}{dtstring}.json"
 
 evaluator = dspy.Evaluate(devset=devset, metric=rag_metric, num_threads=4, display_progress=True, save_as_json=eval_string)
 baseline_score = evaluator(chatbot)
 
-auto = ["light","medium", "heavy"]
-auto_index = 2
-optimizer = dspy.MIPROv2(metric=rag_metric, auto=auto[auto_index])
+optimizer = dspy.MIPROv2(metric=rag_metric, auto=auto)
 opitmized_chatbot = optimizer.compile(chatbot, trainset=trainset, valset=devset)
 
-test_string = f"output/evaluator/test/{dtstring}.json"
+test_string = f"output/evaluator/test/{name_prefix + '_' if name_prefix else ''}{dtstring}.json"
 test_score = evaluator(opitmized_chatbot, devset=testset, num_threads=4, display_progress=True, save_as_json=test_string)
-opitmized_chatbot.save(f"output/configs/optimized_chatbot_{auto[auto_index]}_{dtstring}.json")
+opitmized_chatbot.save(f"output/configs/optimized_chatbot_{auto}_{name_prefix + '_' if name_prefix else ''}{dtstring}.json")
