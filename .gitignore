@@ -1,2 +1,3 @@
 one-platform-chatbot-dataset.json
 *.log
+__pycache__/
