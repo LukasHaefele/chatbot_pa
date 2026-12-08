@@ -185,7 +185,7 @@ def main():
     dtstring = datetime.now().strftime("%y-%m-%d_%H-%M")
     eval_string = f"output/evaluator/baseline/{name_prefix}{dtstring}.json" if save_baseline else None
 
-    evaluator = dspy.Evaluate(devset=devset, metric=rag_metric, num_threads=4, display_progress=True, save_as_json=eval_string)
+    evaluator = dspy.Evaluate(devset=testset, metric=rag_metric,num_threads=4, display_progress=True, save_as_json=eval_string)
     baseline_score = evaluator(chatbot)
 
     optimizer = dspy.MIPROv2(metric=rag_metric, auto=auto)

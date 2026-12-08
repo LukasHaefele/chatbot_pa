@@ -60,7 +60,7 @@ python main.py -m gemma3:27b -e nomic-embed-text -a medium --name_prefix exp1
 
 ## Evaluation & Optimization
 
-1. **Baseline**: Evaluates the unoptimized `OnePlatformChatbot` on the `dev` split and saves results to `output/evaluator/baseline/`.
+1. **Baseline**: Evaluates the unoptimized `OnePlatformChatbot` on the `test` split and saves results to `output/evaluator/baseline/`.
 2. **Optimization**: Compiles the chatbot using `dspy.MIPROv2` with the `train` and `dev` splits.
 3. **Test & Save**: Evaluates the optimized chatbot on the `test` split (`output/evaluator/test/`) and saves the compiled configuration to `output/configs/`.
 
