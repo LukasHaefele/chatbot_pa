@@ -7,19 +7,20 @@ import dspy
 
 from chatbot_opt.chatbot import OnePlatformChatbot
 from chatbot_opt.dataset import load_dataset
-from chatbot_opt.models import create_embedder, create_lm, warm_up
+from chatbot_opt.models import create_embedder, create_lm, read_context_limit, warm_up
 from chatbot_opt.phases import evaluate, optimize
 from chatbot_opt.timing import Timer
+from chatbot_opt.tokens import TokenCounter
 
 
-def run(args: Namespace, timer: Timer):
+def run(args: Namespace, timer: Timer, tokens: TokenCounter):
     data = load_dataset(args.dataset)
     print(f"Dataset: {args.dataset} ({len(data.corpus)} documents, {len(data.train)} train, {len(data.dev)} dev and {len(data.test)} test cases)")
 
     with timer.phase("setup"):
         embedder = create_embedder(args)
         lm = create_lm(args)
-        dspy.configure(lm=lm)
+        dspy.configure(lm=lm, usage_tracker=tokens, callbacks=[tokens])
         chatbot = OnePlatformChatbot(embedder=embedder, corpus=data.corpus)
 
     name_prefix = args.name_prefix + "_" if args.name_prefix else ""
@@ -27,6 +28,7 @@ def run(args: Namespace, timer: Timer):
 
     with timer.phase("warm_up"):
         warm_up(lm)
+        tokens.context_limit = read_context_limit(args)
 
     baseline_file = f"output/evaluator/baseline/{name_prefix}{dtstring}.json" if args.save_baseline else None
     with timer.phase("baseline"):
@@ -39,4 +41,6 @@ def run(args: Namespace, timer: Timer):
         after = evaluate(optimized_chatbot, data.test, f"output/evaluator/test/{name_prefix}{dtstring}.json")
     optimized_chatbot.save(f"output/configs/optimized_chatbot_{args.auto}_{name_prefix}{dtstring}.json")
 
-    timer.save(f"{name_prefix}{dtstring}", args, before.score, after.score)
+    run_name = f"{name_prefix}{dtstring}"
+    timer.save(run_name, args, before.score, after.score)
+    tokens.save(run_name, args)

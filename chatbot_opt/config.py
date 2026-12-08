@@ -76,6 +76,18 @@ def parse_args(argparser: ArgumentParser, vars: dict):
         help=vars["save_baseline"]["description"],
         default=vars["save_baseline"]["default"]
     )
+    argparser.add_argument(
+        "--input_price",
+        type=float,
+        default=vars["input_price"]["default"],
+        help=vars["input_price"]["description"]
+    )
+    argparser.add_argument(
+        "--output_price",
+        type=float,
+        default=vars["output_price"]["default"],
+        help=vars["output_price"]["description"]
+    )
 
 
 def read_options() -> Namespace:

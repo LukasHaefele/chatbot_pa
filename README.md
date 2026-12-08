@@ -12,7 +12,7 @@ A Retrieval-Augmented Generation (RAG) chatbot built with [DSPy](https://dspy.ai
 - `vars.json` — Default values, descriptions, and allowed choices for CLI arguments.
 - `one-platform-chatbot-dataset.json` — Knowledge base and benchmark dataset (14 documents and 50 German/English QA cases split into 30 train, 10 dev, and 10 test examples).
 - `requirements.txt` — Python dependencies.
-- `output/` — Generated evaluation results (`evaluator/baseline/`, `evaluator/test/`), saved optimized DSPy configs (`configs/`) and the running times of all runs (`timing/runs.csv`).
+- `output/` — Generated evaluation results (`evaluator/baseline/`, `evaluator/test/`), saved optimized DSPy configs (`configs/`) and the running times (`timing/`) and tokens (`tokens/`) of all runs.
 
 ## Prerequisites
 
@@ -57,6 +57,8 @@ python main.py -m gemma3:27b -e nomic-embed-text -a medium --name_prefix exp1
 | `--api_key` | `ollama` | String | API key passed to the endpoint |
 | `--api_version` | `v1` | String | API path suffix used for the chat endpoint |
 | `--name_prefix` | `None` | String | Optional prefix for saved output filenames |
+| `--input_price` | `2.00` | US dollars | Price per million input tokens for the estimated cost |
+| `--output_price` | `10.00` | US dollars | Price per million output tokens for the estimated cost |
 
 ## Evaluation & Optimization
 
@@ -72,7 +74,28 @@ Every run measures how long its phases take and prints the times at the end. A c
 - **Warm up**: one short request that makes Ollama load the chat model, so that the loading time does not count toward the baseline.
 - **Baseline**, **Optimization** and **Test**: the three steps above.
 
-Only compare runs where `use_cache` is off, because cached answers take almost no time.
+Only compare runs where `use_cache` is off (the default), because cached answers take almost no time.
+
+### Tokens
+
+Every run also counts the tokens of the chat model and prints them at the end, split into input (what the model reads) and output (what it writes). A completed run saves them in two files:
+
+- `output/tokens/tokens.csv`: one row per run with its settings, the tokens of each phase, the estimated cost and the largest request.
+- `output/tokens/token_details.csv`: several rows per run that show what used the tokens in each phase. Both files have a `run` column to match them.
+
+| Phase | Used by |
+| --- | --- |
+| Warm up | the warm-up request |
+| Baseline and Test | the chatbot answering, the judge scoring |
+| Optimization | `examples`: chatbot and judge while looking for good example answers |
+| | `instructions`: the optimizer writing new instructions |
+| | `trials`: chatbot and judge while trying out combinations |
+
+- **Output/s**: output tokens divided by the time of the whole phase.
+- **Cost**: what the tokens would cost with a paid model. Ollama itself is free. The default prices are those of GPT-6.1 Sol from December 2026.
+- **Largest request**: a warning appears from 90% of the model's context length. Ollama silently leaves out examples that do not fit, which can lower the score. The size is an estimate, because Ollama only reports the shortened prompt.
+
+Answers from the cache and the embedding model are not counted.
 
 ### Metric
 
