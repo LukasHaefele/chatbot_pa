@@ -3,8 +3,18 @@
 import json
 from argparse import ArgumentParser, Namespace
 
+from chatbot_opt.dataset import list_datasets
+
 
 def parse_args(argparser: ArgumentParser, vars: dict):
+    argparser.add_argument(
+        "-d",
+        "--dataset",
+        type=lambda name: name.removesuffix(".json"),
+        default=vars["dataset"]["default"],
+        help=vars["dataset"]["description"],
+        choices=list_datasets() or None
+    )
     argparser.add_argument(
         "-m",
         "--model",

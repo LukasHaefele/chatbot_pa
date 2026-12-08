@@ -1,4 +1,9 @@
 {
+    "dataset":
+    {
+        "default": "one-platform-chatbot-dataset",
+        "description": "The dataset to use, a file in the datasets folder"
+    },
     "model": 
     {
         "default": "gemma3:12b",

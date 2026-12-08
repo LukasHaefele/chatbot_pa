@@ -1,3 +1,4 @@
 one-platform-chatbot-dataset.json
+datasets/*.json
 *.log
 __pycache__/

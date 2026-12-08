@@ -12,7 +12,8 @@ from chatbot_opt.phases import evaluate, optimize
 
 
 def run(args: Namespace):
-    data = load_dataset("one-platform-chatbot-dataset.json")
+    data = load_dataset(args.dataset)
+    print(f"Dataset: {args.dataset} ({len(data.corpus)} documents, {len(data.train)} train, {len(data.dev)} dev and {len(data.test)} test cases)")
 
     embedder = create_embedder(args)
     dspy.configure(lm=create_lm(args))
