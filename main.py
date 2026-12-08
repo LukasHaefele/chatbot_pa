@@ -1,15 +1,15 @@
 import sys
-import time
 from chatbot_opt.config import read_options
 from chatbot_opt.dataset import DatasetError
 from chatbot_opt.runner import run
+from chatbot_opt.timing import Timer
 
 if __name__ == "__main__":
-    # runtime efficiency check
-    start_time = time.time()
+    timer = Timer()
     try:
-        run(read_options())
+        run(read_options(), timer)
     except DatasetError as error:
         sys.exit(str(error))
-    end_time = time.time()
-    print(f"Total runtime: {end_time - start_time:.2f} seconds")
+    finally:
+        # also after a crash or Ctrl+C
+        timer.print_summary()

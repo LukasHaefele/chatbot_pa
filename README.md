@@ -12,7 +12,7 @@ A Retrieval-Augmented Generation (RAG) chatbot built with [DSPy](https://dspy.ai
 - `vars.json` — Default values, descriptions, and allowed choices for CLI arguments.
 - `one-platform-chatbot-dataset.json` — Knowledge base and benchmark dataset (14 documents and 50 German/English QA cases split into 30 train, 10 dev, and 10 test examples).
 - `requirements.txt` — Python dependencies.
-- `output/` — Generated evaluation results (`evaluator/baseline/`, `evaluator/test/`) and saved optimized DSPy configs (`configs/`).
+- `output/` — Generated evaluation results (`evaluator/baseline/`, `evaluator/test/`), saved optimized DSPy configs (`configs/`) and the running times of all runs (`timing/runs.csv`).
 
 ## Prerequisites
 
@@ -63,6 +63,16 @@ python main.py -m gemma3:27b -e nomic-embed-text -a medium --name_prefix exp1
 1. **Baseline**: Evaluates the unoptimized `OnePlatformChatbot` on the `test` split and saves results to `output/evaluator/baseline/`.
 2. **Optimization**: Compiles the chatbot using `dspy.MIPROv2` with the `train` and `dev` splits.
 3. **Test & Save**: Evaluates the optimized chatbot on the `test` split (`output/evaluator/test/`) and saves the compiled configuration to `output/configs/`.
+
+### Running Time
+
+Every run measures how long its phases take and prints the times at the end. A completed run also adds a row to `output/timing/runs.csv` with its settings, the seconds per phase, and the scores before and after the optimization.
+
+- **Setup**: connecting to the models and embedding the documents. DSPy caches embeddings on disk, so this is slower the first time a dataset is used.
+- **Warm up**: one short request that makes Ollama load the chat model, so that the loading time does not count toward the baseline.
+- **Baseline**, **Optimization** and **Test**: the three steps above.
+
+Only compare runs where `use_cache` is off, because cached answers take almost no time.
 
 ### Metric
 

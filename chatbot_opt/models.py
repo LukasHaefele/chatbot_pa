@@ -1,5 +1,3 @@
-"""Connects to the embedding and chat models in Ollama."""
-
 from argparse import Namespace
 
 import dspy
@@ -20,3 +18,8 @@ def create_lm(args: Namespace) -> dspy.LM:
         api_key=args.api_key,
         cache=args.use_cache
     )
+
+
+def warm_up(lm: dspy.LM):
+    """Makes Ollama load the model, so that the first phase does not have to wait for it."""
+    lm("Reply with OK.", cache=False)
