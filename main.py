@@ -99,7 +99,6 @@ def rag_metric(example: dspy.Example, pred: dspy.Prediction, trace=None) -> floa
             expected_src.remove(src)
         else:
             incorrect_count += 1.0
-    expected_src = set(example.expected_sources)
     if len(expected_src) == 0 and len(pred_src) == 0:
         source_score = 1.0
     else:
