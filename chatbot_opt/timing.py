@@ -23,7 +23,8 @@ class Timer:
         try:
             yield
         finally:
-            self.seconds[name] = time.perf_counter() - start
+            # Added up, because the warm-up happens twice
+            self.seconds[name] = self.seconds.get(name, 0) + time.perf_counter() - start
 
     @property
     def total(self) -> float:

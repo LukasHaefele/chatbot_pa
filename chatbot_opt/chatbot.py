@@ -34,4 +34,11 @@ class OnePlatformChatbot(dspy.Module):
 
     def forward(self, question: str):
         context = self.search(question).passages
-        return self.respond(context=context, question=question)
+        prediction = self.respond(context=context, question=question)
+        prediction.sources = [remove_brackets(source) for source in prediction.sources or []]
+        return prediction
+
+
+def remove_brackets(source: str) -> str:
+    """Turns "[kb-github]" into "kb-github". The context shows the IDs in brackets and the model often copies them."""
+    return source.lstrip("[").split("]")[0]
