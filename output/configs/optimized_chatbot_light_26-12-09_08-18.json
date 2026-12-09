@@ -1,0 +1,114 @@
+{
+  "respond.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "context": [
+          "[kb-workspaces] Workspaces verwalten:\n- in der One Platform Console anmelden\n- Create Workspace auswählen\n- Produkt- und Zahlungsinformationen angeben\n- mindestens einen Workspace Owner zuweisen\n- mindestens ein Workspace Owner ist erforderlich\n- Teammitglieder können bereits bei der Erstellung zugewiesen werden\n- die Person muss im Entra ID der One Platform vorhanden sein\n- bei neuen Benutzern kann die Synchronisierung etwas dauern\n- alle Projekte müssen vollständig gelöscht sein\n- veröffentlichte Service Broker müssen deaktiviert sein\n- der Workspace darf kein Partner sein\n- die Löschung erfordert die Rolle Workspace Owner\n- Light Workspace eignet sich bei ausschließlichem Bedarf an Marketplace-Services wie Azure DevOps\n- im nächsten Schritt muss weiterhin ein Cost Center eingetragen werden\n- dafür ist ein dokumentiertes Dummy Cost Center vorgesehen",
+          "[kb-projects] Projekte verwalten:\n- select the workspace\n- use Create Project in the Projects tab\n- provide project data and tags\n- select tenants, landing zones, and the marketplace\n- Kennzeichnung als Produktionsumgebung\n- Verarbeitung personenbezogener Daten\n- Schutzbedarf für Verfügbarkeit, Vertraulichkeit und Integrität\n- a configuration item is created automatically\n- the user does not need to create it separately\n- the project can optionally specify a baseIT service tag for assignment",
+          "[kb-support] One Platform Support:\n- zuerst die Dokumentation prüfen\n- IT Support oder das SelfService-Formular verwenden\n- betroffenes System und Client-Umgebung in der Beschreibung angeben\n- contact the domain architects of the relevant organizational area\n- application architecture consulting is distinct from normal One Platform support\n- für One-Platform-Komponenten gibt es einen 24x7-Bereitschaftsdienst\n- bei einem Produktionsausfall erfolgt der Kontakt über IT Monitoring"
+        ],
+        "question": "Welche Voraussetzungen gelten, bevor ich einen Workspace löschen kann?",
+        "reasoning": "Die Frage bezieht sich auf die Voraussetzungen zum Löschen eines Workspaces. Der Kontext unter \"[kb-workspaces]\" listet folgende Voraussetzungen auf: alle Projekte müssen vollständig gelöscht sein, veröffentlichte Service Broker müssen deaktiviert sein, der Workspace darf kein Partner sein und die Löschung erfordert die Rolle Workspace Owner.",
+        "answerable": true,
+        "sources": [
+          "kb-workspaces"
+        ],
+        "answer": "Bevor Sie einen Workspace löschen können, müssen alle Projekte vollständig gelöscht sein, veröffentlichte Service Broker deaktiviert werden, der Workspace darf kein Partner sein und Sie benötigen die Rolle Workspace Owner.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      },
+      {
+        "augmented": true,
+        "context": [
+          "[kb-azure-roles] Azure-Rollen:\n- die Rollen basieren auf Azure Built-in Roles\n- zusätzliche Einschränkungen schützen zentrale Plattform- und Governance-Funktionen\n- administrative Zusatzrechte werden getrennt vergeben\n- it is required when creating a VNet\n- it permits joining the centrally managed DDoS Protection Plan",
+          "[kb-one-platform] One Platform Überblick:\n- compliant central logging\n- automatic baseIT configuration items\n- preconfigured cloud security tools\n- central identity and access management with SSO and MFA\n- Cloud-Umgebungen und Werkzeuge im Self-Service erstellen und löschen\n- AWS, Azure und GCP unterstützen\n- zusätzliche Produkte und eigene Angebote über den Marketplace bereitstellen",
+          "[kb-workspaces] Workspaces verwalten:\n- in der One Platform Console anmelden\n- Create Workspace auswählen\n- Produkt- und Zahlungsinformationen angeben\n- mindestens einen Workspace Owner zuweisen\n- mindestens ein Workspace Owner ist erforderlich\n- Teammitglieder können bereits bei der Erstellung zugewiesen werden\n- die Person muss im Entra ID der One Platform vorhanden sein\n- bei neuen Benutzern kann die Synchronisierung etwas dauern\n- alle Projekte müssen vollständig gelöscht sein\n- veröffentlichte Service Broker müssen deaktiviert sein\n- der Workspace darf kein Partner sein\n- die Löschung erfordert die Rolle Workspace Owner\n- Light Workspace eignet sich bei ausschließlichem Bedarf an Marketplace-Services wie Azure DevOps\n- im nächsten Schritt muss weiterhin ein Cost Center eingetragen werden\n- dafür ist ein dokumentiertes Dummy Cost Center vorgesehen"
+        ],
+        "question": "Warum verwendet One Platform eigene Azure-Rollen statt der normalen Owner- und Contributor-Rollen?",
+        "reasoning": "Die Frage zielt auf die Begründung für die Verwendung eigener Azure-Rollen in One Platform ab. Der Kontext [kb-azure-roles] erklärt, dass die Azure-Rollen auf Azure Built-in Roles basieren, aber zusätzliche Einschränkungen beinhalten, um zentrale Plattform- und Governance-Funktionen zu schützen. Administrative Zusatzrechte werden separat vergeben. Dies deutet darauf hin, dass One Platform die Standardrollen erweitert oder modifiziert, um spezifische Sicherheits- und Governance-Anforderungen zu erfüllen.",
+        "answerable": true,
+        "sources": [
+          "kb-azure-roles"
+        ],
+        "answer": "One Platform verwendet eigene Azure-Rollen, die auf den Azure Built-in Roles basieren, aber zusätzliche Einschränkungen beinhalten, um zentrale Plattform- und Governance-Funktionen zu schützen. Administrative Zusatzrechte werden getrennt vergeben.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      },
+      {
+        "augmented": true,
+        "context": [
+          "[kb-projects] Projekte verwalten:\n- select the workspace\n- use Create Project in the Projects tab\n- provide project data and tags\n- select tenants, landing zones, and the marketplace\n- Kennzeichnung als Produktionsumgebung\n- Verarbeitung personenbezogener Daten\n- Schutzbedarf für Verfügbarkeit, Vertraulichkeit und Integrität\n- a configuration item is created automatically\n- the user does not need to create it separately\n- the project can optionally specify a baseIT service tag for assignment",
+          "[kb-workspaces] Workspaces verwalten:\n- in der One Platform Console anmelden\n- Create Workspace auswählen\n- Produkt- und Zahlungsinformationen angeben\n- mindestens einen Workspace Owner zuweisen\n- mindestens ein Workspace Owner ist erforderlich\n- Teammitglieder können bereits bei der Erstellung zugewiesen werden\n- die Person muss im Entra ID der One Platform vorhanden sein\n- bei neuen Benutzern kann die Synchronisierung etwas dauern\n- alle Projekte müssen vollständig gelöscht sein\n- veröffentlichte Service Broker müssen deaktiviert sein\n- der Workspace darf kein Partner sein\n- die Löschung erfordert die Rolle Workspace Owner\n- Light Workspace eignet sich bei ausschließlichem Bedarf an Marketplace-Services wie Azure DevOps\n- im nächsten Schritt muss weiterhin ein Cost Center eingetragen werden\n- dafür ist ein dokumentiertes Dummy Cost Center vorgesehen",
+          "[kb-github] GitHub Enterprise:\n- GitHub-Enterprise-Lizenz über Savvy bestellen\n- einen eigenen GitHub-Account verwenden\n- die primäre E-Mail-Adresse muss zur in One Platform verwendeten Adresse passen\n- repositories are not created directly in GitHub\n- use the dedicated One Platform Marketplace service\n- use GitHub's password reset or 2FA recovery process\n- One Platform cannot reset GitHub passwords or 2FA\n- a new account may be required if recovery fails\n- für Projekte werden GitHub Teams automatisch erstellt\n- lizenzierte Projektmitglieder werden über diese Teams zugeordnet\n- Team-Berechtigungen sind direkten Einzelberechtigungen vorzuziehen\n- die Synchronisierung läuft mehrmals täglich"
+        ],
+        "question": "Welche Schutzbedarfsangaben werden beim Erstellen eines Projekts abgefragt?",
+        "reasoning": "Die Frage bezieht sich auf die Schutzbedarfsangaben beim Erstellen eines Projekts. Der Kontext unter \"[kb-projects]\" listet folgende Schutzbedarfsangaben auf: \"Verarbeitung personenbezogener Daten\", \"Schutzbedarf für Verfügbarkeit, Vertraulichkeit und Integrität\".",
+        "answerable": true,
+        "sources": [
+          "kb-projects"
+        ],
+        "answer": "Beim Erstellen eines Projekts werden Angaben zur Verarbeitung personenbezogener Daten sowie zum Schutzbedarf für Verfügbarkeit, Vertraulichkeit und Integrität abgefragt.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      }
+    ],
+    "signature": {
+      "instructions": "Answor questions about One Platform based ONLY on the provided context. Respond in the same language as the question (German or English). If the context does not contain the answer or asks for secrets/live status mark answerable as False\n    ",
+      "fields": [
+        {
+          "prefix": "Context:",
+          "description": "Retrieved knowledge base documents with [doc_id]"
+        },
+        {
+          "prefix": "Question:",
+          "description": "User question in German or English"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answerable:",
+          "description": "True if answerable from context, False otherwise"
+        },
+        {
+          "prefix": "Sources:",
+          "description": "List of document IDs used, e.g. ['kb-ews-cli'], or [] if unanswerable"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Concise answer covering the key points in the question's language"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.14",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}

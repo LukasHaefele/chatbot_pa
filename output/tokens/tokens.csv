@@ -1,0 +1,4 @@
+run,dataset,model,embedder,auto,use_cache,warm_up_requests,warm_up_in,warm_up_out,warm_up_out_per_s,baseline_requests,baseline_in,baseline_out,baseline_out_per_s,optimization_requests,optimization_in,optimization_out,optimization_out_per_s,test_requests,test_in,test_out,test_out_per_s,total_requests,total_in,total_out,total_out_per_s,cost_usd,largest_request,context_limit
+26-12-09_07-07,one-platform-chatbot-dataset,gemma3:12b,nomic-embed-text,heavy,False,2,28,6,0.2,20,12701,1554,31.4,731,1012810,67938,29.3,20,38405,1747,29.3,773,1063944,71245,29.1,2.8403,4084,4096
+26-12-09_07-49,one-platform-chatbot-dataset,gemma3:12b,nomic-embed-text,medium,False,2,28,6,0.2,20,12701,1554,31.6,486,673559,43450,29.0,20,35699,1595,28.2,528,721987,46605,28.6,1.91,3750,4096
+26-12-09_08-18,one-platform-chatbot-dataset,gemma3:12b,nomic-embed-text,light,False,2,28,6,0.2,20,12701,1554,31.6,277,333505,25304,30.1,20,31270,1691,29.6,319,377504,28555,29.3,1.0406,3734,4096

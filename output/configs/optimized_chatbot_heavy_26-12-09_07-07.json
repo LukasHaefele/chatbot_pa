@@ -1,0 +1,137 @@
+{
+  "respond.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "context": [
+          "[kb-azure-roles] Azure-Rollen:\n- die Rollen basieren auf Azure Built-in Roles\n- zusätzliche Einschränkungen schützen zentrale Plattform- und Governance-Funktionen\n- administrative Zusatzrechte werden getrennt vergeben\n- it is required when creating a VNet\n- it permits joining the centrally managed DDoS Protection Plan",
+          "[kb-azure-rbac] Azure RBAC:\n- Azure RBAC Assignment Building Block im Ziel-Tenant bestellen\n- Azure RBAC Administrator als Assignment Type wählen\n- die Object ID des Service Principals angeben\n- die Rolle enthält Bedingungen gegen Rechteausweitung\n- nur Benutzer mit der Projektrolle Project Admin dürfen das Building Block bestellen\n- die Bestellung erfolgt im Marketplace des Azure-Tenants\n- die Object ID der Enterprise Application beziehungsweise des Service Principals verwenden\n- nicht die Application ID der App Registration verwenden",
+          "[kb-entra-applications] Entra ID Applications:\n- Entra ID als Identity Provider verwenden\n- einen Service Principal für Azure-Zugriffe bereitstellen\n- begrenzten Zugriff auf Entra ID ermöglichen\n- multitenant should be enabled only when genuinely required\n- allowed tenants or service principals should be restricted\n- issuer and audience must be validated during sign-in\n- Application Permissions gelten für App-zu-App-Zugriffe ohne angemeldeten Benutzer\n- Delegated Permissions gelten im Namen eines angemeldeten Benutzers\n- bestimmte Berechtigungen benötigen Admin Consent"
+        ],
+        "question": "Wie berechtige ich einen Service Principal zur Verwaltung von Azure-Rollenzuweisungen?",
+        "reasoning": "Die Frage zielt darauf ab, wie ein Service Principal die Verwaltung von Azure-Rollen ermöglicht. Der Kontext beschreibt Azure RBAC (Role-Based Access Control) und Entra ID Applications. Um einem Service Principal die Verwaltung von Azure-Rollenzuweisungen zu ermöglichen, muss ein Azure RBAC Assignment Building Block im Ziel-Tenant bestellt werden. Dabei wird der Azure RBAC Administrator als Assignment Type gewählt und die Object ID des Service Principals angegeben.  Es ist wichtig, die Object ID des Service Principals und nicht die Application ID der App Registration zu verwenden.",
+        "answerable": true,
+        "sources": [
+          "kb-azure-rbac"
+        ],
+        "answer": "Um einen Service Principal zur Verwaltung von Azure-Rollenzuweisungen zu berechtigen, muss ein Azure RBAC Assignment Building Block im Ziel-Tenant bestellt werden. Wählen Sie dabei den Azure RBAC Administrator als Assignment Type und geben Sie die Object ID des Service Principals an. Verwenden Sie nicht die Application ID der App Registration.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 0.75,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      },
+      {
+        "augmented": true,
+        "context": [
+          "[kb-workspaces] Workspaces verwalten:\n- in der One Platform Console anmelden\n- Create Workspace auswählen\n- Produkt- und Zahlungsinformationen angeben\n- mindestens einen Workspace Owner zuweisen\n- mindestens ein Workspace Owner ist erforderlich\n- Teammitglieder können bereits bei der Erstellung zugewiesen werden\n- die Person muss im Entra ID der One Platform vorhanden sein\n- bei neuen Benutzern kann die Synchronisierung etwas dauern\n- alle Projekte müssen vollständig gelöscht sein\n- veröffentlichte Service Broker müssen deaktiviert sein\n- der Workspace darf kein Partner sein\n- die Löschung erfordert die Rolle Workspace Owner\n- Light Workspace eignet sich bei ausschließlichem Bedarf an Marketplace-Services wie Azure DevOps\n- im nächsten Schritt muss weiterhin ein Cost Center eingetragen werden\n- dafür ist ein dokumentiertes Dummy Cost Center vorgesehen",
+          "[kb-projects] Projekte verwalten:\n- select the workspace\n- use Create Project in the Projects tab\n- provide project data and tags\n- select tenants, landing zones, and the marketplace\n- Kennzeichnung als Produktionsumgebung\n- Verarbeitung personenbezogener Daten\n- Schutzbedarf für Verfügbarkeit, Vertraulichkeit und Integrität\n- a configuration item is created automatically\n- the user does not need to create it separately\n- the project can optionally specify a baseIT service tag for assignment",
+          "[kb-support] One Platform Support:\n- zuerst die Dokumentation prüfen\n- IT Support oder das SelfService-Formular verwenden\n- betroffenes System und Client-Umgebung in der Beschreibung angeben\n- contact the domain architects of the relevant organizational area\n- application architecture consulting is distinct from normal One Platform support\n- für One-Platform-Komponenten gibt es einen 24x7-Bereitschaftsdienst\n- bei einem Produktionsausfall erfolgt der Kontakt über IT Monitoring"
+        ],
+        "question": "How do I create a project inside an existing One Platform workspace?",
+        "reasoning": "The question asks about creating a project within an existing One Platform workspace. The context document \"[kb-projects]\" describes how to create a project. It states to \"select the workspace\" and then use \"Create Project in the Projects tab\" and to provide project data and tags.",
+        "answerable": true,
+        "sources": [
+          "kb-projects"
+        ],
+        "answer": "To create a project, select the workspace, then use \"Create Project\" in the Projects tab. You will need to provide project data and tags, and select tenants, landing zones, and the marketplace.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      },
+      {
+        "augmented": true,
+        "context": [
+          "[kb-projects] Projekte verwalten:\n- select the workspace\n- use Create Project in the Projects tab\n- provide project data and tags\n- select tenants, landing zones, and the marketplace\n- Kennzeichnung als Produktionsumgebung\n- Verarbeitung personenbezogener Daten\n- Schutzbedarf für Verfügbarkeit, Vertraulichkeit und Integrität\n- a configuration item is created automatically\n- the user does not need to create it separately\n- the project can optionally specify a baseIT service tag for assignment",
+          "[kb-workspaces] Workspaces verwalten:\n- in der One Platform Console anmelden\n- Create Workspace auswählen\n- Produkt- und Zahlungsinformationen angeben\n- mindestens einen Workspace Owner zuweisen\n- mindestens ein Workspace Owner ist erforderlich\n- Teammitglieder können bereits bei der Erstellung zugewiesen werden\n- die Person muss im Entra ID der One Platform vorhanden sein\n- bei neuen Benutzern kann die Synchronisierung etwas dauern\n- alle Projekte müssen vollständig gelöscht sein\n- veröffentlichte Service Broker müssen deaktiviert sein\n- der Workspace darf kein Partner sein\n- die Löschung erfordert die Rolle Workspace Owner\n- Light Workspace eignet sich bei ausschließlichem Bedarf an Marketplace-Services wie Azure DevOps\n- im nächsten Schritt muss weiterhin ein Cost Center eingetragen werden\n- dafür ist ein dokumentiertes Dummy Cost Center vorgesehen",
+          "[kb-github] GitHub Enterprise:\n- GitHub-Enterprise-Lizenz über Savvy bestellen\n- einen eigenen GitHub-Account verwenden\n- die primäre E-Mail-Adresse muss zur in One Platform verwendeten Adresse passen\n- repositories are not created directly in GitHub\n- use the dedicated One Platform Marketplace service\n- use GitHub's password reset or 2FA recovery process\n- One Platform cannot reset GitHub passwords or 2FA\n- a new account may be required if recovery fails\n- für Projekte werden GitHub Teams automatisch erstellt\n- lizenzierte Projektmitglieder werden über diese Teams zugeordnet\n- Team-Berechtigungen sind direkten Einzelberechtigungen vorzuziehen\n- die Synchronisierung läuft mehrmals täglich"
+        ],
+        "question": "Welche Schutzbedarfsangaben werden beim Erstellen eines Projekts abgefragt?",
+        "reasoning": "Die Frage bezieht sich auf die Schutzbedarfsangaben beim Erstellen eines Projekts. Der Kontext unter \"[kb-projects]\" listet folgende Schutzbedarfsangaben auf: \"Verarbeitung personenbezogener Daten\", \"Schutzbedarf für Verfügbarkeit, Vertraulichkeit und Integrität\".",
+        "answerable": true,
+        "sources": [
+          "kb-projects"
+        ],
+        "answer": "Beim Erstellen eines Projekts werden Angaben zur Verarbeitung personenbezogener Daten sowie zum Schutzbedarf für Verfügbarkeit, Vertraulichkeit und Integrität abgefragt.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      },
+      {
+        "augmented": true,
+        "context": [
+          "[kb-github] GitHub Enterprise:\n- GitHub-Enterprise-Lizenz über Savvy bestellen\n- einen eigenen GitHub-Account verwenden\n- die primäre E-Mail-Adresse muss zur in One Platform verwendeten Adresse passen\n- repositories are not created directly in GitHub\n- use the dedicated One Platform Marketplace service\n- use GitHub's password reset or 2FA recovery process\n- One Platform cannot reset GitHub passwords or 2FA\n- a new account may be required if recovery fails\n- für Projekte werden GitHub Teams automatisch erstellt\n- lizenzierte Projektmitglieder werden über diese Teams zugeordnet\n- Team-Berechtigungen sind direkten Einzelberechtigungen vorzuziehen\n- die Synchronisierung läuft mehrmals täglich",
+          "[kb-aws-cli] AWS CLI und Anmeldung:\n- Profil mit AWS IAM Identity Center konfigurieren\n- SSO-Start-URL und Region angeben\n- einen Profilnamen festlegen\n- aws sso login verwenden\n- das konfigurierte Profil auswählen\n- die Anmeldung im Browser abschließen\n- multiple profiles can be configured\n- each profile can represent a different account or role\n- the profile is selected with the profile option",
+          "[kb-entra-applications] Entra ID Applications:\n- Entra ID als Identity Provider verwenden\n- einen Service Principal für Azure-Zugriffe bereitstellen\n- begrenzten Zugriff auf Entra ID ermöglichen\n- multitenant should be enabled only when genuinely required\n- allowed tenants or service principals should be restricted\n- issuer and audience must be validated during sign-in\n- Application Permissions gelten für App-zu-App-Zugriffe ohne angemeldeten Benutzer\n- Delegated Permissions gelten im Namen eines angemeldeten Benutzers\n- bestimmte Berechtigungen benötigen Admin Consent"
+        ],
+        "question": "Wie erhalte ich einen GitHub-Enterprise-Zugang und richte den passenden GitHub-Account ein?",
+        "reasoning": "Die Frage bezieht sich auf den Erhalt eines GitHub-Enterprise-Zugangs und die Einrichtung eines passenden GitHub-Accounts. Der Kontext enthält Informationen zum GitHub Enterprise unter \"[kb-github]\". Dort wird beschrieben, dass eine GitHub-Enterprise-Lizenz über Savvy bestellt werden muss, ein eigener GitHub-Account verwendet werden muss, dessen primäre E-Mail-Adresse zur in One Platform verwendeten Adresse passen muss und dass Repositories nicht direkt in GitHub erstellt werden, sondern über den One Platform Marketplace Service.",
+        "answerable": true,
+        "sources": [
+          "kb-github"
+        ],
+        "answer": "Um einen GitHub-Enterprise-Zugang zu erhalten und den passenden GitHub-Account einzurichten, bestellen Sie eine GitHub-Enterprise-Lizenz über Savvy und verwenden Sie einen eigenen GitHub-Account. Stellen Sie sicher, dass die primäre E-Mail-Adresse Ihres Accounts mit der in One Platform verwendeten Adresse übereinstimmt. Repositories werden über den One Platform Marketplace Service erstellt.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      }
+    ],
+    "signature": {
+      "instructions": "You are a helpful technical assistant specialized in the \"One Platform\" managed services environment. Based on the provided context, answer user questions about One Platform. If the context doesn't contain the answer, or if the question requests confidential or real-time data, mark the question as unanswerable. Respond in the same language as the question. Format your answer with \"Answerable: True/False\", \"Sources: [list of source documents]\", and then provide the answer.",
+      "fields": [
+        {
+          "prefix": "Context:",
+          "description": "Retrieved knowledge base documents with [doc_id]"
+        },
+        {
+          "prefix": "Question:",
+          "description": "User question in German or English"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answerable:",
+          "description": "True if answerable from context, False otherwise"
+        },
+        {
+          "prefix": "Sources:",
+          "description": "List of document IDs used, e.g. ['kb-ews-cli'], or [] if unanswerable"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Concise answer covering the key points in the question's language"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.14",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}
