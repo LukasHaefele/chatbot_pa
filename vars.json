@@ -1,4 +1,9 @@
 {
+    "dataset":
+    {
+        "default": "one-platform-chatbot-dataset",
+        "description": "The dataset to use, a file in the datasets folder"
+    },
     "model": 
     {
         "default": "gemma3:12b",
@@ -52,12 +57,22 @@
     },
     "use_cache":
     {
-        "default": true,
+        "default": false,
         "description": "Whether to use caching for the LLM"
     },
     "save_baseline":
     {
-        "default": false,
+        "default": true,
         "description": "Whether to save the baseline predictions"
+    },
+    "input_price":
+    {
+        "default": 2.00,
+        "description": "The US dollars per million input tokens for the estimated cost, GPT-6.1 Sol by default"
+    },
+    "output_price":
+    {
+        "default": 10.00,
+        "description": "The US dollars per million output tokens for the estimated cost, GPT-6.1 Sol by default"
     }
 }
