@@ -15,7 +15,7 @@ class GradeAnswerPoints(dspy.Signature):
 judge = dspy.Predict(GradeAnswerPoints)
 
 
-def rag_metric(example: dspy.Example, pred: dspy.Prediction, trace=None) -> float:
+def metrics(example: dspy.Example, pred: dspy.Prediction, trace=None) -> float:
     """Custom metric function. Calculates a score for the prediction based on the language used and the answerable value, both weighed as absolutes, as well as the referenced sources and the covered points.
 
     Args:

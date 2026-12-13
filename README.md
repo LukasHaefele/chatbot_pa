@@ -99,7 +99,7 @@ Answers from the cache and the embedding model are not counted.
 
 ### Metric
 
-Predictions are scored by `rag_metric`:
+Predictions are scored by `metric`:
 
 ```text
 score = (0.3 * source_score + 0.7 * point_score) * language_score * answerable_score

@@ -1,11 +1,17 @@
 {
     "dataset":
     {
+        "argument": "--dataset",
+        "short_argument": "-d",
+        "type": "str",
         "default": "one-platform-chatbot-dataset",
         "description": "The dataset to use, a file in the datasets folder"
     },
     "model": 
     {
+        "argument": "--model",
+        "short_argument": "-m",
+        "type": "str",
         "default": "gemma3:12b",
         "description": "The model to use for the chatbot",
         "choices": [
@@ -18,6 +24,9 @@
     },
     "embedder":
     {
+        "argument": "--embedder",
+        "short_argument": "-e",
+        "type": "str",
         "default": "nomic-embed-text",
         "description": "The embedder to use for the chatbot",
         "choices": [
@@ -27,6 +36,9 @@
     },
     "auto":
     {
+        "argument": "--auto",
+        "short_argument": "-a",
+        "type": "str",
         "default": "light",
         "description": "The optimization level for the chatbot",
         "choices": [
@@ -37,41 +49,57 @@
     },
     "api_base":
     {
+        "argument": "--api_base",
+        "type": "str",
         "default": "http://localhost:11434",
         "description": "The base URL for the API"
     },
     "api_key":
     {
+        "argument": "--api_key",
+        "type": "str",
         "default": "ollama",
         "description": "The API key for authentication"
     },
     "api_version":
     {
+        "argument": "--api_version",
+        "type": "str",
         "default": "v1",
         "description": "The API version to use"
     },
     "name_prefix":
     {
+        "argument": "--name_prefix",
+        "type": "str",
         "default": null,
         "description": "The prefix for the output files"
     },
     "use_cache":
     {
+        "argument": "--use_cache",
+        "type": "bool",
         "default": false,
         "description": "Whether to use caching for the LLM"
     },
     "save_baseline":
     {
+        "argument": "--save_baseline",
+        "type": "bool",
         "default": true,
         "description": "Whether to save the baseline predictions"
     },
     "input_price":
     {
+        "argument": "--input_price",
+        "type": "float",
         "default": 2.00,
         "description": "The US dollars per million input tokens for the estimated cost, GPT-6.1 Sol by default"
     },
     "output_price":
     {
+        "argument": "--output_price",
+        "type": "float",
         "default": 10.00,
         "description": "The US dollars per million output tokens for the estimated cost, GPT-6.1 Sol by default"
     }

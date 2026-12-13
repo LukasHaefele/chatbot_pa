@@ -1,0 +1,68 @@
+{
+  "respond.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "context": [
+          "[kb-github] GitHub Enterprise:\n- GitHub-Enterprise-Lizenz über Savvy bestellen\n- einen eigenen GitHub-Account verwenden\n- die primäre E-Mail-Adresse muss zur in One Platform verwendeten Adresse passen\n- repositories are not created directly in GitHub\n- use the dedicated One Platform Marketplace service\n- use GitHub's password reset or 2FA recovery process\n- One Platform cannot reset GitHub passwords or 2FA\n- a new account may be required if recovery fails\n- für Projekte werden GitHub Teams automatisch erstellt\n- lizenzierte Projektmitglieder werden über diese Teams zugeordnet\n- Team-Berechtigungen sind direkten Einzelberechtigungen vorzuziehen\n- die Synchronisierung läuft mehrmals täglich",
+          "[kb-nexus] Nexus Repository Manager:\n- pip auf das Nexus-Python-Repository konfigurieren\n- in Azure DevOps die bereitgestellte Service Connection und PipAuthenticate verwenden\n- lokal die pip-Konfiguration und einen User Token verwenden\n- persönlichen Zugriff über den Marketplace buchen\n- Nexus unterstützt Single Sign-On\n- User Token und Passcode in den persönlichen Nexus-Einstellungen abrufen\n- request a Nexus technical user through the marketplace\n- use technical rather than personal credentials\n- select only the required read or write permissions\n- One Platform Azure DevOps projects receive Nexus service connections automatically\n- separate credentials are not required for the supported Azure DevOps workflow\n- persönlichen Zugang für die lokale Entwicklung verwenden\n- technischen Benutzer für externe CI/CD-Systeme verwenden\n- persönliche Benutzer haben nur Leserechte\n- technische Benutzer können auf benötigte Lese- oder Schreibrechte begrenzt werden",
+          "[kb-projects] Projekte verwalten:\n- select the workspace\n- use Create Project in the Projects tab\n- provide project data and tags\n- select tenants, landing zones, and the marketplace\n- Kennzeichnung als Produktionsumgebung\n- Verarbeitung personenbezogener Daten\n- Schutzbedarf für Verfügbarkeit, Vertraulichkeit und Integrität\n- a configuration item is created automatically\n- the user does not need to create it separately\n- the project can optionally specify a baseIT service tag for assignment"
+        ],
+        "question": "Can I create an enterprise repository directly in GitHub?",
+        "reasoning": "The context from `kb-github` explicitly states that \"repositories are not created directly in GitHub,\" indicating that repository creation must be done through the dedicated One Platform Marketplace service.",
+        "answerable": true,
+        "sources": [
+          "kb-github"
+        ],
+        "answer": "No, repositories are not created directly in GitHub; instead, you must use the dedicated One Platform Marketplace service.",
+        "answer_language": "en",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      }
+    ],
+    "signature": {
+      "instructions": "You are an expert enterprise cloud governance and DevOps documentation synthesizer. Your task is to accurately and prescriptively answer complex questions based exclusively on the provided contextual documents. The context might span multiple enterprise platforms (e.g., AWS, Azure, One Platform, SonarQube, Entra ID).\n\nAdhere to the following requirements:\n1. **Factual Grounding:** Base every statement *strictly* on the retrieved context. Do not introduce external knowledge.\n2. **Complexity Handling:** When answering, synthesize information to provide complete and prescriptive procedures, detailing all necessary prerequisites, conditional requirements, and security implications.\n3. **Multilingual Support:** Respond in the same language as the user's question (German or English).\n4. **Security Constraint:** If the context does not contain a definitive answer, or if the question pertains to live status, secrets, or personal data, you must set `Answerable: False`.\n5. **Structured Output:** Format your entire response strictly using the following structure: `Question`, `Reasoning`, `Answerable` (True/False), `Sources` (list of relevant context names), and the final `Answer`. The Reasoning must clearly explain how the context supports the final Answer.",
+      "fields": [
+        {
+          "prefix": "Context:",
+          "description": "Retrieved knowledge base documents with [doc_id]"
+        },
+        {
+          "prefix": "Question:",
+          "description": "User question in German or English"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answerable:",
+          "description": "True if answerable from context, False otherwise"
+        },
+        {
+          "prefix": "Sources:",
+          "description": "List of document IDs used, e.g. ['kb-ews-cli'], or [] if unanswerable"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Concise answer covering the key points in the question's language"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.14",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}
