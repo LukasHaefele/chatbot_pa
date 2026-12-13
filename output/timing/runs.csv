@@ -4,3 +4,4 @@ run,dataset,model,embedder,auto,use_cache,setup_s,warm_up_s,baseline_s,optimizat
 26-12-09_08-18,one-platform-chatbot-dataset,gemma3:12b,nomic-embed-text,light,False,0.1,27.1,49.2,840.3,57.1,973.9,78.33,84.83
 26-12-13_08-10,one-platform-chatbot-dataset,gemma3:12b,nomic-embed-text,light,False,0.1,9.2,37.0,554.8,37.3,638.3,78.33,84.83
 26-12-13_08-44,one-platform-chatbot-dataset,gemma4:latest,nomic-embed-text,heavy,False,0.1,8.9,34.3,1468.6,31.2,1543.2,94.42,75.92
+26-12-13_09-28,one-platform-chatbot-dataset,qwen3.8:latest,nomic-embed-text,heavy,False,0.1,26.4,285.2,10503.5,304.2,11119.3,96.17,96.17

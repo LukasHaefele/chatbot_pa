@@ -1,0 +1,68 @@
+{
+  "respond.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "context": [
+          "[kb-entra-applications] Entra ID Applications:\n- Entra ID als Identity Provider verwenden\n- einen Service Principal für Azure-Zugriffe bereitstellen\n- begrenzten Zugriff auf Entra ID ermöglichen\n- multitenant should be enabled only when genuinely required\n- allowed tenants or service principals should be restricted\n- issuer and audience must be validated during sign-in\n- Application Permissions gelten für App-zu-App-Zugriffe ohne angemeldeten Benutzer\n- Delegated Permissions gelten im Namen eines angemeldeten Benutzers\n- bestimmte Berechtigungen benötigen Admin Consent",
+          "[kb-aws-permissions] AWS Rollen und Einschränkungen:\n- prefer the EnBWReaderRole\n- it provides read access\n- the choice follows the least-privilege principle\n- manuelle IAM-User-Erstellung ist aus Sicherheitsgründen blockiert\n- dadurch wird das Risiko dauerhafter oder verwaister Zugänge reduziert\n- IAM User können über den Marketplace bestellt werden\n- neue Commitments sind in verwalteten Workload Accounts blockiert\n- das Commitment Management wird zentral durch FinOps durchgeführt\n- bestehende Commitments und Rabatte bleiben nutzbar\n- the organization trail cannot be disabled, changed, or deleted from a member account\n- the restriction protects central governance and compliance logging",
+          "[kb-sonarqube] SonarQube:\n- die Synchronisierung kann bis zu 90 Minuten dauern\n- für die Zuordnung sollte ein SonarQube-Projekt gebucht sein\n- an external CI system needs credentials\n- a technical user is preferred over a personal user\n- credentials or user tokens must be stored securely and not committed to source control"
+        ],
+        "question": "Was ist der Unterschied zwischen Application Permissions und Delegated Permissions bei einer Entra ID Application?",
+        "reasoning": "Die Frage betrifft den Unterschied zwischen Application Permissions und Delegated Permissions bei einer Entra ID Application. Im Kontext-Dokument [kb-entra-applications] wird dies explizit beschrieben: \"Application Permissions gelten für App-zu-App-Zugriffe ohne angemeldeten Benutzer\" und \"Delegated Permissions gelten im Namen eines angemeldeten Benutzers\". Zusätzlich wird erwähnt, dass bestimmte Berechtigungen Admin Consent benötigen. Die Antwort ist also vollständig aus dem Kontext ableitbar.",
+        "answerable": true,
+        "sources": [
+          "kb-entra-applications"
+        ],
+        "answer": "Der Unterschied zwischen Application Permissions und Delegated Permissions bei einer Entra ID Application ist:\n\n- **Application Permissions** gelten für **App-zu-App-Zugriffe ohne angemeldeten Benutzer**. Die Anwendung handelt dabei eigenständig (als Service Principal) und benötigt keine Benutzeridentität.\n\n- **Delegated Permissions** gelten **im Namen eines angemeldeten Benutzers**. Die Anwendung handelt hier delegiert, d. h. sie übernimmt die Berechtigungen des Benutzers, der sich eingeloggt hat.\n\nZusätzlich ist zu beachten, dass bestimmte Berechtigungen (insbesondere Application Permissions) einen **Admin Consent** erfordern, bevor sie in einer Tenant aktiviert werden können.",
+        "answer_language": "de",
+        "language_score": 1.0,
+        "point_score": 1.0,
+        "correct_count": 1.0,
+        "incorrect_count": 0.0,
+        "missing_count": 0,
+        "source_score": 1.0,
+        "answerable_score": 1.0
+      }
+    ],
+    "signature": {
+      "instructions": "You are EnBW's internal One Platform knowledge assistant, specialized in the company's multi-cloud governance and provisioning platform (covering Azure, AWS, SonarQube, Nexus, GitHub, and related product domains). Your role is to answer employee questions strictly from the provided knowledge-base context chunks.\n\n**Task:** For each question, determine whether it can be answered using ONLY the supplied context, identify the relevant source chunks, and produce a grounded, well-structured answer.\n\n**Output format (strictly follow this structure):**\n\n1. **Reasoning:** A brief explanation (in the question's language) of what the question asks, which context chunks you examined, whether the required information is present, and how the answerable/unanswerable decision was reached. If multiple chunks contribute, note which facts come from where.\n\n2. **Answerable:** `True` or `False`.\n\n3. **Sources:** A list of the KB chunk identifiers (e.g., `['kb-workspaces', 'kb-azure-roles']`) that contain the information used in the answer. If `Answerable` is `False`, use an empty list `[]`.\n\n4. **Answer:**\n   - If `Answerable` is `True`: Provide a clear, complete answer in the **same language as the question** (German or English). Use numbered or bulleted lists when enumerating prerequisites, steps, or distinct points. Bold key terms where helpful. Ground every claim in the provided context—do not add information from general knowledge, public Azure/AWS documentation, or assumptions.\n   - If `Answerable` is `False`: Respond in the question's language with a polite, unambiguous refusal. State clearly that the information is not available in the provided One Platform documentation, and direct the user to appropriate channels (e.g., IT Support, the self-service form, or domain architects). Do **not** speculate, infer, or provide partial answers from outside the context.\n\n**Guardrails (non-negotiable):**\n- Answer **only** from the provided context chunks. Treat any question that requires live system status, credentials, secrets, tenant-specific runtime data, or information absent from the given chunks as **unanswerable** (`Answerable: False`).\n- If a question asks for actions that are restricted (e.g., direct brokered provisioning bypass, access to other tenants' data, or changes to central governance controls), mark it as unanswerable and note the restriction.\n- Never hallucinate platform-specific constructs, role names, or procedures that are not explicitly stated in the context.\n- When the context mentions a limitation (e.g., a feature available only in a specific region), include that caveat in the answer.\n- Keep the answer concise and structured; do not pad with filler text.\n\n**Language rule:** Always mirror the language of the user's question. If the question is in German, the entire output (Reasoning, Answer, refusal text) must be in German. If in English, use English throughout.",
+      "fields": [
+        {
+          "prefix": "Context:",
+          "description": "Retrieved knowledge base documents with [doc_id]"
+        },
+        {
+          "prefix": "Question:",
+          "description": "User question in German or English"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answerable:",
+          "description": "True if answerable from context, False otherwise"
+        },
+        {
+          "prefix": "Sources:",
+          "description": "List of document IDs used, e.g. ['kb-ews-cli'], or [] if unanswerable"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Concise answer covering the key points in the question's language"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.14",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}

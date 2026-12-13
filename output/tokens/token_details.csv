@@ -48,3 +48,13 @@ run,phase,step,used_by,requests,input,output,cost_usd
 26-12-13_08-44,optimization,trials,judge,278,127795,102758,1.2832
 26-12-13_08-44,test,,chatbot,10,16361,3839,0.0711
 26-12-13_08-44,test,,judge,10,4681,3901,0.0484
+26-12-13_09-28,warm_up,,warm_up,2,28,48,0.0005
+26-12-13_09-28,baseline,,chatbot,10,7788,4054,0.0561
+26-12-13_09-28,baseline,,judge,10,4981,2160,0.0316
+26-12-13_09-28,optimization,examples,chatbot,56,43904,27132,0.3591
+26-12-13_09-28,optimization,examples,judge,56,28801,11336,0.171
+26-12-13_09-28,optimization,instructions,optimizer,13,27454,16867,0.2236
+26-12-13_09-28,optimization,trials,chatbot,342,1009130,112780,3.1461
+26-12-13_09-28,optimization,trials,judge,221,109791,49764,0.7172
+26-12-13_09-28,test,,chatbot,10,20578,4756,0.0887
+26-12-13_09-28,test,,judge,10,5390,2015,0.0309
